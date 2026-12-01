@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide &amp; Seek Sanctuary</title>
+<meta name="description" content="A calm animal game for children about 3 to 6. Find lost baby animals, bring them home to their families and build your own wildlife sanctuary. No ads, pay once, works offline.">
+<meta property="og:title" content="Hide &amp; Seek Sanctuary">
+<meta property="og:description" content="Find lost baby animals, bring them home and build your own sanctuary. No ads, pay once, works offline.">
+<meta property="og:image" content="img/01-find-the-baby.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --bg: #fdf8ef; --card: #ffffff; --text: #3b2f22; --muted: #6b5a47; --accent: #b5651d; --accent-2: #4f7d3a;
+    --soft: #f4ead8; --line: #e8dcc6; --shadow: 0 10px 30px rgba(80, 55, 20, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #221c15; --card: #2d251c; --text: #f3e9da; --muted: #c9b8a2; --accent: #f0a868; --accent-2: #9fcb7f;
+      --soft: #2a2219; --line: #3d3226; --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #221c15; --card: #2d251c; --text: #f3e9da; --muted: #c9b8a2; --accent: #f0a868; --accent-2: #9fcb7f;
+    --soft: #2a2219; --line: #3d3226; --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.6 ui-rounded, "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--accent); }
+
+  header.top { display: flex; align-items: center; gap: 12px; padding: 16px 0; }
+  header.top img { width: 44px; height: 44px; border-radius: 11px; }
+  header.top b { font-size: 1.1rem; }
+  header.top nav { margin-left: auto; display: flex; gap: 18px; font-size: .95rem; }
+  header.top nav a { color: var(--muted); text-decoration: none; }
+  @media (max-width: 640px) { header.top nav { display: none; } }
+
+  .hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; padding: 28px 0 56px; }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.01em; }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 22px; }
+  .hero .shot { border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid var(--card); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 24px; } }
+
+  .promises { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .promises li { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: .95rem; }
+
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: var(--text); color: var(--bg); text-decoration: none;
+    border-radius: 12px; padding: 10px 18px; font-weight: 700; line-height: 1.2; }
+  .store small { display: block; font-weight: 400; font-size: .75rem; opacity: .8; }
+  .store svg { width: 24px; height: 24px; fill: currentColor; }
+  .price { color: var(--muted); font-size: .95rem; }
+
+  section { padding: 56px 0; }
+  section.alt { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.2; margin: 0 0 10px; }
+  .kicker { color: var(--accent-2); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; margin: 0 0 6px; }
+
+  .feature { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; }
+  .feature.flip { grid-template-columns: 1fr 1.35fr; }
+  .feature.flip .media { order: 2; }
+  @media (max-width: 860px) { .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; } .feature.flip .media { order: 0; } }
+  .media { position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid var(--card); background: #000; aspect-ratio: 16 / 10; }
+  .media video { width: 100%; height: 100%; object-fit: cover; }
+  .media .tag { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.55); color: #fff; font-size: .8rem; padding: 3px 10px; border-radius: 999px; }
+  .feature ul { padding-left: 1.1em; margin: 12px 0 0; }
+  .feature li { margin: 6px 0; }
+  .feature p { color: var(--muted); margin: 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .card img { border-radius: 12px; margin-bottom: 12px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
+  .levels div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: .92rem; }
+  .levels b { display: block; color: var(--accent); }
+  @media (max-width: 640px) { .levels { grid-template-columns: 1fr 1fr; } }
+
+  .story { display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: center; max-width: 820px; }
+  .story img { width: 140px; }
+  @media (max-width: 640px) { .story { grid-template-columns: 1fr; } .story img { width: 110px; } }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+
+  footer { padding: 36px 0 56px; color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="img/icon.png" alt="">
+    <b>Hide &amp; Seek Sanctuary</b>
+    <nav><a href="#explore">Explore</a><a href="#sanctuary">Sanctuary</a><a href="#grows">Grows with your child</a><a href="#faq">Questions</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="kicker">For children about 3 to 6</p>
+      <h1>Find the lost baby animals and bring them home.</h1>
+      <p class="lead">A calm, storybook animal game. Children search three wild worlds for hiding babies, reunite each one with its real family, and build their very own wildlife sanctuary. Leo the lion cub talks them through it all, so even children who can't read yet can play on their own.</p>
+      <ul class="promises">
+        <li>No ads, ever</li><li>Pay once</li><li>No pop-ups asking for money</li><li>Works offline</li><li>Collects no data</li>
+      </ul>
+      <div class="stores">
+        <span class="store" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          <span><small>Coming soon to the</small>App Store</span>
+        </span>
+        <span class="store" title="Coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2L13.7 12 3.6 1.8zm11.2 11.3 2.6 2.6-11.7 6.7 9.1-9.3zm0-2.2L5.7 1.6l11.7 6.7-2.6 2.6zm3.9-1.8 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-2.9-2.9 2.9-2.9z"/></svg>
+          <span><small>Coming soon to</small>Google Play</span>
+        </span>
+        <span class="price">$4.99, once. iPhone, iPad and Android.</span>
+      </div>
+    </div>
+    <div class="shot"><img src="img/01-find-the-baby.jpg" alt="A baby lion hiding behind a bush on the savannah, with Leo the lion cub helping" width="1280" height="800"></div>
+  </div>
+</div>
+
+<section class="alt" id="explore">
+  <div class="wrap feature">
+    <div class="media">
+      <video src="video/explore.mp4" poster="video/explore.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay: searching the savannah, rainforest and polar lands for hidden baby animals"></video>
+      <span class="tag">Real gameplay</span>
+    </div>
+    <div>
+      <p class="kicker">Explore your own world</p>
+      <h2>Three wild worlds, eighteen families</h2>
+      <p>Tap the bushes, rocks and trees to find who's hiding. Then help the baby find its real family.</p>
+      <ul>
+        <li><b>The savannah:</b> lion, elephant, giraffe, zebra, hippo and meerkat.</li>
+        <li><b>The rainforest:</b> toucan, macaw, sloth, capuchin monkey, tree frog and jaguar.</li>
+        <li><b>The polar lands:</b> polar bear, emperor penguin, harp seal, arctic fox, snowy owl and reindeer.</li>
+      </ul>
+      <p style="margin-top:12px">Each new world opens as your child rescues animals in the last one, so there is always somewhere new to go.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sanctuary">
+  <div class="wrap feature flip">
+    <div class="media">
+      <video src="video/sanctuary.mp4" poster="video/sanctuary.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay: feeding, playing with and brushing the animals in the sanctuary, then decorating the keeper's hut"></video>
+      <span class="tag">Real gameplay</span>
+    </div>
+    <div>
+      <p class="kicker">Create your sanctuary</p>
+      <h2>Every family you rescue moves in</h2>
+      <p>Your child's wildlife park fills up, one enclosure at a time.</p>
+      <ul>
+        <li><b>Families grow:</b> find a family again and a new baby joins its home.</li>
+        <li><b>Care for them:</b> feed each animal the food it really eats, play ball and brush them.</li>
+        <li><b>Learn as you go:</b> how each animal plays and keeps itself clean.</li>
+        <li><b>Make it yours:</b> dress up your own keeper, give Leo a hat and decorate the keeper's hut with things you unlock.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="grows">
+  <div class="wrap feature">
+    <div class="media">
+      <video src="video/adaptive.mp4" poster="video/adaptive.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gameplay: counting at an easy level, the grown-ups area showing each skill's level, then a harder round"></video>
+      <span class="tag">Real gameplay</span>
+    </div>
+    <div>
+      <p class="kicker">Grows with your child</p>
+      <h2>It gets harder only when they're ready</h2>
+      <p>The game quietly follows each child, one skill at a time: animal families, listening, counting, what animals eat and where they live. When a skill is easy for them, it gently steps up. When it's hard, it eases off.</p>
+      <div class="levels">
+        <div><b>Level 1</b>Pick the baby's family from two.</div>
+        <div><b>Level 2</b>More families to choose from.</div>
+        <div><b>Level 3</b>Mom and dad hide too.</div>
+        <div><b>Level 4</b>The whole family hides across two places.</div>
+      </div>
+      <p style="margin-top:14px">No scores, no timers, no "game over". A wrong answer just gets a kind hint from Leo. Grown-ups can see every level, and move any of them, behind a parent question.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">More to play</p>
+    <h2>Four mini games and a nature journal</h2>
+    <div class="grid">
+      <div class="card"><img src="img/game-sound.jpg" alt=""><h3>Who says this?</h3><p>Listen to a real animal sound and find who made it.</p></div>
+      <div class="card"><img src="img/game-count.jpg" alt=""><h3>Count</h3><p>Tap the animals one by one, then pick the number.</p></div>
+      <div class="card"><img src="img/game-feed.jpg" alt=""><h3>Feed me</h3><p>Who eats meat, grass, fruit, leaves, fish or bugs?</p></div>
+      <div class="card"><img src="img/game-where.jpg" alt=""><h3>Where do I live?</h3><p>Find each animal's home on the world map.</p></div>
+      <div class="card"><img src="img/08-journal.jpg" alt=""><h3>The journal</h3><p>A nature book of every animal met, with real photos, footprints and true facts read aloud.</p></div>
+      <div class="card"><img src="img/06-hut.jpg" alt=""><h3>The keeper's hut</h3><p>Decorate it with posters, statues and walls from every world.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap story">
+    <img src="img/leo.webp" alt="Leo the lion cub">
+    <div>
+      <p class="kicker">Made by a family</p>
+      <h2>We made it for our daughter</h2>
+      <p>We wanted a game for our little girl that was calm, kind and actually taught her something, without ads, timers or buttons asking for money. We couldn't find one, so we made it. Now it's for your family too.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Questions parents ask</h2>
+    <details><summary>Are there ads or in-app purchases?</summary><p>No ads, ever, and no subscriptions. You pay once for the whole game shown here. Your child will never see a button that costs money: if we add extra worlds later, they will sit in the grown-ups area behind a parent check, and you can simply ignore them.</p></details>
+    <details><summary>Does it need the internet?</summary><p>No. It works fully offline, so it's good for car trips and flights. The app has no internet access at all.</p></details>
+    <details><summary>What data does it collect?</summary><p>None. Each child's progress is saved only on your device. Read the <a href="https://chasesghs.github.io/claras-wildlife-privacy/">privacy policy</a>.</p></details>
+    <details><summary>What ages is it for?</summary><p>Children about 3 to 6. Younger children enjoy it with a grown-up next to them. Leo reads everything aloud, so no reading is needed.</p></details>
+    <details><summary>Can more than one child play?</summary><p>Yes. Each child gets their own profile, with their own animals, keeper and skill levels.</p></details>
+    <details><summary>Will animals get sad if my child doesn't play?</summary><p>Never. There are no streaks, timers or reminders, and the animals are always happy to see them.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 JobRhino LLC</span>
+    <span><a href="https://chasesghs.github.io/claras-wildlife-privacy/">Privacy</a> · <a href="https://chasesghs.github.io/claras-wildlife-privacy/#contact">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
