@@ -1,9 +1,8 @@
 // One place to change when the custom domain goes live.
-// Today the site is served from GitHub Pages under /hideandseeksanctuary.
-// Once the domain points here: set SITE_URL to "https://<domain>" and BASE_PATH to "",
-// and add public/CNAME containing the bare domain.
-export const SITE_URL = (process.env.SITE_URL ?? "https://chasesghs.github.io/hideandseeksanctuary").replace(/\/$/, "");
-export const BASE_PATH = process.env.BASE_PATH ?? "/hideandseeksanctuary";
+// Served by GitHub Pages at the custom domain in public/CNAME.
+// To serve from https://chasesghs.github.io/tinyacorngames instead: set SITE_URL to that and BASE_PATH to "/tinyacorngames", and remove public/CNAME.
+export const SITE_URL = (process.env.SITE_URL ?? "https://tinyacorngames.com").replace(/\/$/, "");
+export const BASE_PATH = process.env.BASE_PATH ?? "";
 
 // Store links: leave null until each store page is live, then paste the real URL.
 export const APP_STORE_URL: string | null = null;

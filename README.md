@@ -1,6 +1,6 @@
-# Hide & Seek Sanctuary website
+# Tiny Acorn Games website
 
-The marketing site for **Hide & Seek Sanctuary**, a calm animal game for children about 3 to 6, by JobRhino LLC.
+The website for **Tiny Acorn Games** (JobRhino LLC) at https://tinyacorngames.com, home of **Hide & Seek Sanctuary**, a calm animal game for children about 3 to 6.
 
 Built with Next.js (App Router) as a fully static export, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
@@ -8,7 +8,7 @@ Built with Next.js (App Router) as a fully static export, deployed to GitHub Pag
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000/hideandseeksanctuary/
+npm run dev      # http://localhost:3000/
 npm run build    # writes the static site to out/
 ```
 
@@ -29,7 +29,7 @@ npm run build    # writes the static site to out/
 - `sitemap.xml` with image and video entries, and `robots.txt` pointing to it.
 - Static HTML (no client JavaScript needed to read the page), lazy-loaded images below the fold, fixed image sizes to avoid layout shift.
 
-## When the custom domain is ready
+## Custom domain (done Dec 5, 2026)
 
 1. At the registrar (GoDaddy), add DNS records:
    - four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
