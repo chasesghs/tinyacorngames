@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_URL, abs } from "../site.config";
-import { DESCRIPTION, NAME, TITLE } from "./content";
+import { BRAND, BRAND_DESCRIPTION, BRAND_TITLE } from "./content";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),
-  title: TITLE,
-  description: DESCRIPTION,
-  applicationName: NAME,
+  title: BRAND_TITLE,
+  description: BRAND_DESCRIPTION,
+  applicationName: BRAND,
   keywords: [
+    "Tiny Acorn Games",
     "kids animal game",
     "preschool game",
     "toddler game no ads",
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: abs("/"),
-    siteName: NAME,
-    title: TITLE,
-    description: DESCRIPTION,
+    siteName: BRAND,
+    title: BRAND_TITLE,
+    description: BRAND_DESCRIPTION,
     locale: "en_US",
     images: [
       {
@@ -41,8 +42,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: BRAND_TITLE,
+    description: BRAND_DESCRIPTION,
     images: [abs("/img/01-find-the-baby.jpg")],
   },
   formatDetection: { telephone: false },

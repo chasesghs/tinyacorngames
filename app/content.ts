@@ -1,4 +1,10 @@
-// Words shown on the page and reused in structured data, so the two never drift.
+// Words shown on the pages and reused in structured data, so the two never drift.
+
+export const BRAND = "Tiny Acorn Games";
+export const BRAND_TITLE = "Tiny Acorn Games: calm, kind games for little ones";
+export const BRAND_DESCRIPTION =
+  "Tiny Acorn Games makes calm, kind games for children about 3 to 6. No ads, pay once, works offline, collects no data. Made by a family, for families.";
+export const GAME_PATH = "/hide-and-seek-sanctuary/";
 
 export const NAME = "Hide & Seek Sanctuary";
 export const TITLE = "Hide & Seek Sanctuary: a calm animal game for kids 3 to 6";

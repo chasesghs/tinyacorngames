@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
 import { abs } from "../site.config";
-import { VIDEOS, VIDEO_DATE } from "./content";
+import { GAME_PATH, VIDEOS, VIDEO_DATE } from "./content";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: abs("/"), lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
     {
-      url: abs("/"),
+      url: abs(GAME_PATH),
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 1,
+      priority: 0.9,
       images: [
         "01-find-the-baby", "03-three-worlds", "04-polar", "05-sanctuary", "06-hut", "08-journal",
       ].map((f) => abs(`/img/${f}.jpg`)),

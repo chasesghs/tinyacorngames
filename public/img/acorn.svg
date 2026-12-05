@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tiny Acorn Games">
+  <path d="M32 6c1.5 0 2.6 1 2.4 2.6L33.6 14h-3.2l-.8-5.4C29.4 7 30.5 6 32 6z" fill="#5b3a1e"/>
+  <path d="M34 10c3-3 8-4 11-2-2 3-6 5-10 4z" fill="#6f9b4a"/>
+  <path d="M12 26c0-8 9-13 20-13s20 5 20 13c0 2-1.5 3.5-3.5 3.5h-33C13.5 29.5 12 28 12 26z" fill="#7a4a22"/>
+  <path d="M16 24h32M18 20h28" stroke="#5b3a1e" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+  <path d="M16 29.5h32c0 14-7 25-16 27.5-9-2.5-16-13.5-16-27.5z" fill="#d9a05b"/>
+  <path d="M22 33c0 9 3 15.5 7 19" stroke="#fff3df" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+</svg>
