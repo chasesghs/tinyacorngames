@@ -8,7 +8,7 @@ function StructuredData() {
     "@type": "Organization",
     name: BRAND,
     url: abs("/"),
-    logo: abs("/img/acorn.svg"),
+    logo: abs("/img/logo-512.png"),
     description: BRAND_DESCRIPTION,
     legalName: "JobRhino LLC",
   };
@@ -33,13 +33,13 @@ export default function Home() {
       <StructuredData />
       <div className="wrap">
         <header className="top">
-          <Link href="/" className="brand"><img src={asset("/img/acorn.svg")} alt="" width={36} height={36} /><span>{BRAND}</span></Link>
+          <Link href="/" className="brand"><img src={asset("/img/logo-192.png")} alt="" width={36} height={36} /><span>{BRAND}</span></Link>
           <nav aria-label="Sections"><a href="#games">Our games</a><a href="#promise">Our promise</a><a href="#story">Our story</a></nav>
         </header>
 
         <main>
           <div className="brandhero">
-            <img className="mark" src={asset("/img/acorn.svg")} alt="" width={84} height={84} />
+            <img className="mark" src={asset("/img/logo-192.png")} alt="" width={84} height={84} />
             <h1>Calm, kind games for little ones.</h1>
             <p className="lead" style={{ fontSize: "1.2rem", color: "var(--muted)" }}>
               We&apos;re a family making games for children about 3 to 6: gentle to play, honest to buy, and quietly teaching something real. Small games that help little minds grow.

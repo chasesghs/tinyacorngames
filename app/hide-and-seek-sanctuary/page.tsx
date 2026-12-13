@@ -107,7 +107,7 @@ export default function HideAndSeekSanctuary() {
       <StructuredData />
       <div className="wrap">
         <header className="top">
-          <Link href="/" className="brand"><img src={asset("/img/acorn.svg")} alt="" width={36} height={36} /><span>Tiny Acorn Games</span></Link>
+          <Link href="/" className="brand"><img src={asset("/img/logo-192.png")} alt="" width={36} height={36} /><span>Tiny Acorn Games</span></Link>
           <nav aria-label="Sections">
             <a href="#explore">Explore</a><a href="#sanctuary">Sanctuary</a><a href="#grows">Grows with your child</a><a href="#faq">Questions</a>
           </nav>
