@@ -6,7 +6,7 @@ export const BASE_PATH = process.env.BASE_PATH ?? "";
 
 // Store links: leave null until each store page is live, then paste the real URL.
 export const APP_STORE_URL: string | null = null;
-export const GOOGLE_PLAY_URL: string | null = null;
+export const GOOGLE_PLAY_URL: string | null = "https://play.google.com/store/apps/details?id=com.jobrhino.wildlifeadventure";
 
 export const PRIVACY_URL = "https://chasesghs.github.io/claras-wildlife-privacy/";
 
